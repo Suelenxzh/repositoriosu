@@ -1,11 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>História da Igreja Católica</title>
+    <style>
+        /* Configurações Gerais e Cores */
+        :root {
+            --cor-principal: #1a1a1a;
+            --cor-secundaria: #2c2c2c;
+            --cor-acento: #d4af37; /* Dourado */
+            --cor-texto: #333333;
+            --cor-fundo: #f9f9f9;
+            --cor-fundo-claro: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegação */
+        header {
+            background-color: var(--cor-principal);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: var(--cor-acento);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cor-acento);
+        }
+
+        /* Seção Hero (Abertura) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1548625361-155defe219fa?q=80&w=1920') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--cor-acento);
+            font-weight: normal;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            font-style: italic;
+        }
+
+        /* Conteúdo Principal */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .introducao {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .introducao h2 {
+            font-size: 2rem;
+            color: var(--cor-principal);
+            margin-bottom: 20px;
+        }
+
+        .introducao p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Linha do Tempo (Timeline) */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 3px solid var(--cor-acento);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: var(--cor-principal);
+            border: 3px solid var(--cor-acento);
+            border-radius: 50%;
+            left: -39px;
+            top: 5px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--cor-acento);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background-color: var(--cor-fundo-claro);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--cor-principal);
+        }
+
+        .timeline-content h3 {
+            color: var(--cor-principal);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-principal);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--cor-acento);
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Simplificação para mobile */
+            .nav-container { justify-content: center; }
+        }
+    </style>
 </head>
 <body>
-    
+
+    <!-- Barra de Navegação -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">A IGREJA CATÓLICA</a>
+            <ul class="nav-links">
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#historia">História</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero">
+        <h1>Dois Milênios de História</h1>
+        <p>"Tu és Pedro, e sobre esta pedra edificarei a minha Igreja."</p>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <section id="introducao" class="introducao">
+            <h2>Uma Jornada de Fé e Cultura</h2>
+            <p>Com mais de dois mil anos de existência, a Igreja Católica Apostólica Romana moldou de forma profunda a história, a arte, a filosofia e a estrutura geopolítica do mundo ocidental e oriental.</p>
+        </section>
+
+        <section id="historia">
+            <div class="timeline">
+
+                <!-- Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">Século I</div>
+                    <div class="timeline-content">
+                        <h3>As Origens e a Era Apostólica</h3>
+                        <p>Nascida a partir dos ensinamentos de Jesus de Nazaré na Judeia, a comunidade cristã inicial expandiu-se rapidamente pelo Império Romano. Liderada pelos Apóstolos, especialmente São Pedro e São Paulo, a Igreja enfrentou séculos de perseguição clandestina, mantendo viva a sua fé nas catacumbas.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">Ano 313</div>
+                    <div class="timeline-content">
+                        <h3>O Édito de Milão</h3>
+                        <p>O imperador Constantino promulgou o Édito de Milão, garantindo liberdade de culto aos cristãos. Mais tarde, em 380, o Édito de Tessalônica transformou o Catolicismo na religião oficial do Império Romano, iniciando um período de grande expansão estrutural e teológica.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">Idade Média</div>
+                    <div class="timeline-content">
+                        <h3>Preservação Cultural e o Grande Cisma</h3>
+                        <p>Durante a Idade Média, os mosteiros católicos foram centros vitais para a preservação do conhecimento clássico. Em 1054, tensões políticas e teológicas levaram ao <strong>Grande Cisma do Oriente</strong>, dividindo a cristandade entre a Igreja Católica Romana e a Igreja Ortodoxa.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">Século XVI</div>
+                    <div class="timeline-content">
+                        <h3>Reforma e Contrarreforma</h3>
+                        <p>Em resposta à Reforma Protestante iniciada por Martinho Lutero, a Igreja convocou o <strong>Concílio de Trento</strong> (Contrarreforma), que reafirmou dogmas, reorganizou a disciplina eclesiástica e impulsionou as missões globais em direção às Américas e Ásia pelas mãos de ordens como os Jesuítas.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-date">Anos 1960 - Atualidade</div>
+                    <div class="timeline-content">
+                        <h3>O Concílio Vaticano II e a Era Moderna</h3>
+                        <p>Convocado pelo Papa João XXIII, o Concílio Vaticano II (1962-1965) promoveu uma grande renovação espiritual e litúrgica na Igreja, buscando dialogar abertamente com o mundo moderno. Hoje, sob o pontificado do Papa Francisco, a Igreja continua sendo uma das maiores instituições do planeta.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 - Página Informativa sobre a História da Igreja Católica.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Desenvolvido com foco em estética clássica.</p>
+    </footer>
+
 </body>
 </html>
